@@ -1,0 +1,491 @@
+{
+  "name": "YouTube: конкуренция по готовому тайтлу (веб-форма)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "YouTube: проверка конкуренции тайтла",
+        "formDescription": "Введите тайтл ролика — n8n соберёт выдачу YouTube, оценит конкуренцию и Claude подготовит отчёт (≈30–60 сек).",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Тайтл ролика",
+              "placeholder": "How Metallica Recorded the Black Album",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Регион",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "US"
+                  },
+                  {
+                    "option": "GB"
+                  },
+                  {
+                    "option": "CA"
+                  },
+                  {
+                    "option": "AU"
+                  },
+                  {
+                    "option": "DE"
+                  },
+                  {
+                    "option": "UA"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Язык",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "en"
+                  },
+                  {
+                    "option": "ru"
+                  },
+                  {
+                    "option": "uk"
+                  },
+                  {
+                    "option": "de"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Проверить конкуренцию",
+          "path": "youtube-title"
+        }
+      },
+      "id": "e1d0d8a0-f1ae-40de-8eb3-e93114d1eebf",
+      "name": "Форма: тайтл",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "9d0d8fd8-916c-4a6b-bea9-508cc5c37d16"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8caf68d0-40e3-4984-9bb8-50cca55eabca",
+              "name": "title",
+              "value": "={{ $json['Тайтл ролика'] }}",
+              "type": "string"
+            },
+            {
+              "id": "ee2f8fb1-f1ac-4796-ac5f-a2bc27499e9e",
+              "name": "language",
+              "value": "={{ $json['Язык'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d8b0cce8-c2ad-43fb-9c1f-2ba88bff373c",
+              "name": "region",
+              "value": "={{ $json['Регион'] }}",
+              "type": "string"
+            },
+            {
+              "id": "635099e8-ea4d-4ded-9040-b31b758b79fd",
+              "name": "phrases_count",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "edafaf1d-566e-46ef-a25e-1c1d9c504616",
+      "name": "Параметры",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 4000,\n  messages: [{ role: 'user', content:\n    'Ты эксперт по YouTube SEO. Вот тайтл будущего ролика: \"' + $json.title + '\". ' +\n    'Выдели ' + $json.phrases_count + ' поисковых фраз (2–5 слов), по которым зритель реально будет искать такой ролик на YouTube и по которым этот ролик будет конкурировать. ' +\n    'Обязательно включи фразу с ключевыми именами/сущностями из тайтла. Язык фраз: ' + $json.language + '. ' +\n    'Ответь ТОЛЬКО JSON-массивом строк, без пояснений и без markdown.'\n  }]\n}) }}",
+        "options": {}
+      },
+      "id": "3606f0f2-4dcd-4233-be66-1246dbd4307e",
+      "name": "Claude: фразы из тайтла",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        448,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Claude API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Тайтл + фразы от Claude -> отдельный item на каждый поисковый запрос\nconst text = $input.first().json.content.filter(c => c.type === 'text').map(c => c.text).join('\\n');\nconst phrases = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1));\nconst p = $('Параметры').first().json;\nconst queries = [p.title, ...phrases.map(s => String(s).trim())];\nreturn queries.map((q, i) => ({ json: { keyword: q, is_title: i === 0 } }));"
+      },
+      "id": "7455b9ad-fdb8-473b-822e-634d8b0d9abb",
+      "name": "Разобрать фразы",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet"
+            },
+            {
+              "name": "q",
+              "value": "={{ $json.keyword }}"
+            },
+            {
+              "name": "type",
+              "value": "video"
+            },
+            {
+              "name": "maxResults",
+              "value": "10"
+            },
+            {
+              "name": "order",
+              "value": "relevance"
+            },
+            {
+              "name": "relevanceLanguage",
+              "value": "={{ $('Параметры').first().json.language }}"
+            },
+            {
+              "name": "regionCode",
+              "value": "={{ $('Параметры').first().json.region }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c8bd6377-578a-4287-b539-a8828befdf81",
+      "name": "YouTube: поиск",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "name": "Query Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Для каждого запроса: ID роликов из поиска\nconst kws = $('Разобрать фразы').all();\nreturn $input.all().map((item, i) => ({ json: {\n  keyword: kws[i].json.keyword, is_title: kws[i].json.is_title,\n  ids: (item.json.items || []).map(v => v.id.videoId).filter(Boolean).join(',')\n}}));"
+      },
+      "id": "85cc0b67-d9a7-4839-8dc0-0fc2253d6afd",
+      "name": "ID роликов",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/videos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,statistics"
+            },
+            {
+              "name": "id",
+              "value": "={{ $json.ids }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7f313c4b-e64f-4bec-8929-f0ec4c86fd6e",
+      "name": "YouTube: статистика",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1328,
+        0
+      ],
+      "credentials": {
+        "httpQueryAuth": {
+          "name": "Query Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Конкуренция по каждому запросу + похожесть роликов топа на наш тайтл\nconst base = $('ID роликов').all();\nconst myTitle = $('Параметры').first().json.title;\nconst now = Date.now();\nconst stop = new Set(['the','a','an','to','of','and','or','in','on','for','with','is','are','was','his','her','he','she','it','this','that','from','by','at','as','how','why','what','who']);\nconst tok = s => new Set(s.toLowerCase().replace(/[^a-z0-9а-яё$ ]/gi,' ').split(/\\s+/).filter(w => w.length > 1 && !stop.has(w)));\nconst sim = (a, b) => { const A = tok(a), B = tok(b); const inter = [...A].filter(w => B.has(w)).length; const uni = new Set([...A, ...B]).size; return uni ? inter / uni : 0; };\nconst median = a => { if (!a.length) return 0; const s = [...a].sort((x,y)=>x-y), m = Math.floor(s.length/2); return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };\n\nreturn $input.all().map((item, i) => {\n  const { keyword, is_title } = base[i].json;\n  const vids = (item.json.items || []).map(v => ({\n    title: v.snippet.title,\n    channel: v.snippet.channelTitle,\n    views: Number(v.statistics?.viewCount || 0),\n    age_days: Math.round((now - new Date(v.snippet.publishedAt)) / 86400000),\n    similarity: +sim(myTitle, v.snippet.title).toFixed(2)\n  }));\n  const n = vids.length || 1;\n  const words = keyword.toLowerCase().split(/\\s+/).filter(w => w.length > 2);\n  const closest = [...vids].sort((a,b) => b.similarity - a.similarity).slice(0, 3);\n  return { json: {\n    keyword: is_title ? `[ТАЙТЛ] ${keyword}` : keyword,\n    median_views: median(vids.map(v => v.views)),\n    match_share: +(vids.filter(v => words.every(w => v.title.toLowerCase().includes(w))).length / n).toFixed(2),\n    old_share: +(vids.filter(v => v.age_days > 365).length / n).toFixed(2),\n    similar_count: vids.filter(v => v.similarity >= 0.35).length,\n    max_similarity: closest[0]?.similarity ?? 0,\n    closest\n  }};\n});"
+      },
+      "id": "5b0e2bde-db46-47d9-a362-6e3095c8ce0d",
+      "name": "Оценка конкуренции",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Всё в один текст для Claude\nconst p = $('Параметры').first().json;\nconst lines = $input.all().map(r => { const j = r.json;\n  const c = j.closest.map(v => `\"${v.title}\" (${v.views} просм., ${v.age_days} дн., сходство ${v.similarity})`).join('; ');\n  return `- ${j.keyword}: median_views=${j.median_views}, match_share=${j.match_share}, old_share=${j.old_share}, similar_count=${j.similar_count}, max_similarity=${j.max_similarity}; closest: ${c}`; });\nreturn [{ json: { title: p.title, table: lines.join('\\n') } }];"
+      },
+      "id": "04272973-e548-4e97-a845-3098e582d6f9",
+      "name": "Таблица для Claude",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 8000,\n  messages: [{ role: 'user', content:\n    'Ты эксперт по YouTube SEO. Оцени конкуренцию для тайтла: \"' + $json.title + '\".\\n' +\n    'Ниже реальная выдача YouTube (топ-10) по самому тайтлу и по ключевым фразам из него. Поля: ' +\n    'median_views — медиана просмотров топа (спрос); match_share — доля роликов топа с фразой в заголовке; ' +\n    'old_share — доля роликов старше года; similar_count — сколько роликов топа по смыслу/словам близки к тайтлу (сходство ≥ 0.35); ' +\n    'max_similarity — сходство самого похожего ролика (0–1); closest — самые похожие ролики (заголовок, просмотры, возраст в днях).\\n\\n' +\n    $json.table + '\\n\\n' +\n    'Задание: 1) итоговая оценка конкуренции по тайтлу по шкале 1–10 (10 — максимальная) и уровень: низкая/средняя/высокая, с обоснованием в 2–3 предложениях; ' +\n    '2) короткая таблица по каждой фразе: конкуренция 1–10 и спрос низкий/средний/высокий; ' +\n    '3) 3–5 главных роликов-конкурентов; ' +\n    '4) как отстроиться от них; ' +\n    '5) 3 альтернативных тайтла с меньшей конкуренцией (до 70 символов, без утверждений, которые не подтверждены фактами). ' +\n    'Если в тайтле есть фактическое утверждение о реальных людях, которое выглядит недостоверным, отдельно предупреди об этом. Пиши по-русски.'\n  }]\n}) }}",
+        "options": {}
+      },
+      "id": "f099b140-516d-4104-b611-9c973980d2c7",
+      "name": "Claude: вердикт",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1984,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Claude API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Markdown-ответ Claude + таблица метрик -> HTML-страница отчёта\nconst p = $('Параметры').first().json;\nconst md = $input.first().json.content.filter(c => c.type === 'text').map(c => c.text).join('\\n');\nconst esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');\nconst inline = s => esc(s).replace(/\\*\\*(.+?)\\*\\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');\n\nfunction mdToHtml(text) {\n  const lines = text.split('\\n'); let out = [], list = null, table = [];\n  const flushList = () => { if (list) { out.push(`</${list}>`); list = null; } };\n  const flushTable = () => {\n    if (!table.length) return;\n    const rows = table.filter(r => !/^\\|\\s*-/.test(r)).map(r => r.replace(/^\\||\\|$/g,'').split('|').map(c => c.trim()));\n    out.push('<table>' + rows.map((r,i) => '<tr>' + r.map(c => i ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join('') + '</tr>').join('') + '</table>');\n    table = [];\n  };\n  for (const raw of lines) {\n    const l = raw.trim();\n    if (l.startsWith('|')) { flushList(); table.push(l); continue; } else flushTable();\n    let m;\n    if (!l) { flushList(); continue; }\n    if ((m = l.match(/^(#{1,4})\\s+(.*)/))) { flushList(); const h = Math.min(Math.max(m[1].length, 2), 4); out.push(`<h${h}>${inline(m[2])}</h${h}>`); continue; }\n    if ((m = l.match(/^[-*]\\s+(.*)/))) { if (list !== 'ul') { flushList(); out.push('<ul>'); list = 'ul'; } out.push(`<li>${inline(m[1])}</li>`); continue; }\n    if ((m = l.match(/^\\d+[.)]\\s+(.*)/))) { if (list !== 'ol') { flushList(); out.push('<ol>'); list = 'ol'; } out.push(`<li>${inline(m[1])}</li>`); continue; }\n    flushList(); out.push(`<p>${inline(l)}</p>`);\n  }\n  flushList(); flushTable();\n  return out.join('\\n');\n}\n\nconst fmt = n => Number(n).toLocaleString('ru-RU');\nconst rows = $('Оценка конкуренции').all().map(r => r.json);\nconst metrics = '<table><tr><th>Запрос</th><th>Медиана просмотров топа</th><th>Фраза в заголовках</th><th>Топ старше года</th><th>Похожих роликов</th><th>Самый похожий ролик</th></tr>' +\n  rows.map(j => `<tr><td>${esc(j.keyword)}</td><td>${fmt(j.median_views)}</td><td>${Math.round(j.match_share*100)}%</td><td>${Math.round(j.old_share*100)}%</td><td>${j.similar_count}</td><td>${j.closest[0] ? esc(j.closest[0].title) + ' <span class=\"muted\">(' + fmt(j.closest[0].views) + ' просм.)</span>' : '—'}</td></tr>`).join('') + '</table>';\n\nconst html = `<style>\n.rep{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:left;line-height:1.5;color:#1f2328;max-width:900px;margin:0 auto}\n.rep h1{font-size:22px;margin:0 0 4px}.rep h2{font-size:18px;margin:22px 0 8px;border-bottom:1px solid #e5e7eb;padding-bottom:4px}\n.rep h3,.rep h4{font-size:15px;margin:14px 0 6px}.rep table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}\n.rep th,.rep td{border:1px solid #e5e7eb;padding:6px 8px;vertical-align:top}.rep th{background:#f6f8fa;text-align:left}\n.rep .muted{color:#6b7280}.rep .title{background:#f6f8fa;border-radius:8px;padding:10px 12px;font-weight:600;margin:8px 0 4px}\n</style>\n<div class=\"rep\">\n<h1>Отчёт по конкуренции тайтла</h1>\n<div class=\"title\">${esc(p.title)}</div>\n<div class=\"muted\">Регион: ${esc(p.region)} · Язык: ${esc(p.language)} · ${new Date().toLocaleString('ru-RU')}</div>\n${mdToHtml(md)}\n<h2>Данные выдачи YouTube (топ-10 по каждому запросу)</h2>\n${metrics}\n</div>`;\nreturn [{ json: { html } }];"
+      },
+      "id": "0cb21b1e-c626-4a87-aee8-913ce2e89523",
+      "name": "HTML-отчёт",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2208,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "={{ $json.html }}"
+      },
+      "id": "1019ee1f-644e-454b-945b-12a0c01c1376",
+      "name": "Показать отчёт",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        2416,
+        0
+      ],
+      "webhookId": "68deb77b-c526-4ca8-9f84-bcae05026a6c"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Форма: тайтл": {
+      "main": [
+        [
+          {
+            "node": "Параметры",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Параметры": {
+      "main": [
+        [
+          {
+            "node": "Claude: фразы из тайтла",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: фразы из тайтла": {
+      "main": [
+        [
+          {
+            "node": "Разобрать фразы",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Разобрать фразы": {
+      "main": [
+        [
+          {
+            "node": "YouTube: поиск",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube: поиск": {
+      "main": [
+        [
+          {
+            "node": "ID роликов",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ID роликов": {
+      "main": [
+        [
+          {
+            "node": "YouTube: статистика",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube: статистика": {
+      "main": [
+        [
+          {
+            "node": "Оценка конкуренции",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Оценка конкуренции": {
+      "main": [
+        [
+          {
+            "node": "Таблица для Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Таблица для Claude": {
+      "main": [
+        [
+          {
+            "node": "Claude: вердикт",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: вердикт": {
+      "main": [
+        [
+          {
+            "node": "HTML-отчёт",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML-отчёт": {
+      "main": [
+        [
+          {
+            "node": "Показать отчёт",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {},
+  "nodeGroups": [],
+  "tags": []
+}

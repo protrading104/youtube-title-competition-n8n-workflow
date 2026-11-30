@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="600" viewBox="0 0 1250 600">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.12"/></filter></defs>
+<rect width="1250" height="600" rx="16" fill="#F8FAFC"/>
+<text x="40" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">YouTube: конкуренция по готовому тайтлу</text>
+<text x="40" y="80" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#64748B">n8n workflow · веб-форма → Claude → YouTube Data API → оценка → отчёт Claude → HTML-страница (≈30–60 сек)</text>
+<line x1="40" y1="136" x2="410" y2="136" stroke="#CBD5E1" stroke-width="2"/>
+<text x="225.0" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#94A3B8" text-anchor="middle">ВВОД</text>
+<line x1="440" y1="136" x2="810" y2="136" stroke="#CBD5E1" stroke-width="2"/>
+<text x="625.0" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#94A3B8" text-anchor="middle">ПОИСКОВЫЕ ФРАЗЫ</text>
+<line x1="840" y1="136" x2="1210" y2="136" stroke="#CBD5E1" stroke-width="2"/>
+<text x="1025.0" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#94A3B8" text-anchor="middle">ВЫДАЧА YOUTUBE</text>
+<line x1="240" y1="396" x2="810" y2="396" stroke="#CBD5E1" stroke-width="2"/>
+<text x="525.0" y="388" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#94A3B8" text-anchor="middle">АНАЛИЗ И ВЕРДИКТ</text>
+<line x1="840" y1="396" x2="1210" y2="396" stroke="#CBD5E1" stroke-width="2"/>
+<text x="1025.0" y="388" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#94A3B8" text-anchor="middle">ОТЧЁТ</text>
+<g filter="url(#sh)"><rect x="40" y="150" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="40" y="150" width="170" height="6" rx="3" fill="#14B8A6"/>
+<text x="54" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">01</text>
+<rect x="155.2" y="165" width="40.8" height="19" rx="9.5" fill="#14B8A6" fill-opacity="0.14"/>
+<text x="175.6" y="178.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#14B8A6" text-anchor="middle">FORM</text>
+<text x="125.0" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Форма:</text>
+<text x="125.0" y="225" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">тайтл</text>
+<text x="125.0" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Form Trigger</text>
+<text x="125.0" y="260" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">тайтл · регион · язык</text>
+<line x1="214" y1="208.0" x2="234" y2="208.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="240" y="150" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="240" y="150" width="170" height="6" rx="3" fill="#F59E0B"/>
+<text x="254" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">02</text>
+<rect x="362.4" y="165" width="33.6" height="19" rx="9.5" fill="#F59E0B" fill-opacity="0.14"/>
+<text x="379.2" y="178.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#F59E0B" text-anchor="middle">SET</text>
+<text x="325.0" y="216" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Параметры</text>
+<text x="325.0" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Edit Fields</text>
+<text x="325.0" y="260" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">phrases_count = 5</text>
+<line x1="414" y1="208.0" x2="434" y2="208.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="440" y="150" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="440" y="150" width="170" height="6" rx="3" fill="#EC4899"/>
+<text x="454" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">03</text>
+<rect x="562.4" y="165" width="33.6" height="19" rx="9.5" fill="#EC4899" fill-opacity="0.14"/>
+<text x="579.2" y="178.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#EC4899" text-anchor="middle">LLM</text>
+<text x="525.0" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Claude:</text>
+<text x="525.0" y="225" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">фразы из тайтла</text>
+<text x="525.0" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">HTTP Request</text>
+<text x="525.0" y="260" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">Sonnet 5.5 → JSON</text>
+<line x1="614" y1="208.0" x2="634" y2="208.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="640" y="150" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="640" y="150" width="170" height="6" rx="3" fill="#8B5CF6"/>
+<text x="654" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">04</text>
+<rect x="755.2" y="165" width="40.8" height="19" rx="9.5" fill="#8B5CF6" fill-opacity="0.14"/>
+<text x="775.6" y="178.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8B5CF6" text-anchor="middle">CODE</text>
+<text x="725.0" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Разобрать</text>
+<text x="725.0" y="225" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">фразы</text>
+<text x="725.0" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Code (JS)</text>
+<text x="725.0" y="260" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">тайтл + 5 запросов</text>
+<line x1="814" y1="208.0" x2="834" y2="208.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="840" y="150" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="840" y="150" width="170" height="6" rx="3" fill="#EF4444"/>
+<text x="854" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">05</text>
+<rect x="940.8" y="165" width="55.2" height="19" rx="9.5" fill="#EF4444" fill-opacity="0.14"/>
+<text x="968.4" y="178.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#EF4444" text-anchor="middle">YT API</text>
+<text x="925.0" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">YouTube:</text>
+<text x="925.0" y="225" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">поиск</text>
+<text x="925.0" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">HTTP Request</text>
+<text x="925.0" y="260" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">search · топ-10</text>
+<line x1="1014" y1="208.0" x2="1034" y2="208.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1040" y="150" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="1040" y="150" width="170" height="6" rx="3" fill="#8B5CF6"/>
+<text x="1054" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">06</text>
+<rect x="1155.2" y="165" width="40.8" height="19" rx="9.5" fill="#8B5CF6" fill-opacity="0.14"/>
+<text x="1175.6" y="178.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8B5CF6" text-anchor="middle">CODE</text>
+<text x="1125.0" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">ID</text>
+<text x="1125.0" y="225" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">роликов</text>
+<text x="1125.0" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Code (JS)</text>
+<text x="1125.0" y="260" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">videoId → список</text>
+<g filter="url(#sh)"><rect x="40" y="410" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="40" y="410" width="170" height="6" rx="3" fill="#EF4444"/>
+<text x="54" y="438" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">07</text>
+<rect x="140.8" y="425" width="55.2" height="19" rx="9.5" fill="#EF4444" fill-opacity="0.14"/>
+<text x="168.4" y="438.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#EF4444" text-anchor="middle">YT API</text>
+<text x="125.0" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">YouTube:</text>
+<text x="125.0" y="485" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">статистика</text>
+<text x="125.0" y="505" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">HTTP Request</text>
+<text x="125.0" y="520" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">videos · views</text>
+<line x1="214" y1="468.0" x2="234" y2="468.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="240" y="410" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="240" y="410" width="170" height="6" rx="3" fill="#8B5CF6"/>
+<text x="254" y="438" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">08</text>
+<rect x="355.2" y="425" width="40.8" height="19" rx="9.5" fill="#8B5CF6" fill-opacity="0.14"/>
+<text x="375.6" y="438.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8B5CF6" text-anchor="middle">CODE</text>
+<text x="325.0" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Оценка</text>
+<text x="325.0" y="485" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">конкуренции</text>
+<text x="325.0" y="505" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Code (JS)</text>
+<text x="325.0" y="520" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">медиана · сходство</text>
+<line x1="414" y1="468.0" x2="434" y2="468.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="440" y="410" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="440" y="410" width="170" height="6" rx="3" fill="#8B5CF6"/>
+<text x="454" y="438" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">09</text>
+<rect x="555.2" y="425" width="40.8" height="19" rx="9.5" fill="#8B5CF6" fill-opacity="0.14"/>
+<text x="575.6" y="438.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8B5CF6" text-anchor="middle">CODE</text>
+<text x="525.0" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Таблица</text>
+<text x="525.0" y="485" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">для Claude</text>
+<text x="525.0" y="505" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Code (JS)</text>
+<text x="525.0" y="520" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">метрики → текст</text>
+<line x1="614" y1="468.0" x2="634" y2="468.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="640" y="410" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="640" y="410" width="170" height="6" rx="3" fill="#EC4899"/>
+<text x="654" y="438" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">10</text>
+<rect x="762.4" y="425" width="33.6" height="19" rx="9.5" fill="#EC4899" fill-opacity="0.14"/>
+<text x="779.2" y="438.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#EC4899" text-anchor="middle">LLM</text>
+<text x="725.0" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Claude:</text>
+<text x="725.0" y="485" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">вердикт</text>
+<text x="725.0" y="505" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">HTTP Request</text>
+<text x="725.0" y="520" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">оценка 1–10</text>
+<line x1="814" y1="468.0" x2="834" y2="468.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="840" y="410" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="840" y="410" width="170" height="6" rx="3" fill="#8B5CF6"/>
+<text x="854" y="438" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">11</text>
+<rect x="955.2" y="425" width="40.8" height="19" rx="9.5" fill="#8B5CF6" fill-opacity="0.14"/>
+<text x="975.6" y="438.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8B5CF6" text-anchor="middle">CODE</text>
+<text x="925.0" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">HTML-</text>
+<text x="925.0" y="485" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">отчёт</text>
+<text x="925.0" y="505" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Code (JS)</text>
+<text x="925.0" y="520" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">Markdown → HTML</text>
+<line x1="1014" y1="468.0" x2="1034" y2="468.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="1040" y="410" width="170" height="116" rx="12" fill="#FFF" stroke="#E2E8F0"/></g>
+<rect x="1040" y="410" width="170" height="6" rx="3" fill="#14B8A6"/>
+<text x="1054" y="438" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">12</text>
+<rect x="1155.2" y="425" width="40.8" height="19" rx="9.5" fill="#14B8A6" fill-opacity="0.14"/>
+<text x="1175.6" y="438.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#14B8A6" text-anchor="middle">FORM</text>
+<text x="1125.0" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Показать</text>
+<text x="1125.0" y="485" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">отчёт</text>
+<text x="1125.0" y="505" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Form Ending</text>
+<text x="1125.0" y="520" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B" text-anchor="middle">страница отчёта</text>
+<path d="M1125.0,270 L1125.0,344.0 L125.0,344.0 L125.0,402" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text x="40" y="570" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#64748B">Метрики по каждому запросу: медиана просмотров топа (спрос) · доля фразы в заголовках · доля роликов старше года · число похожих роликов (сходство ≥ 0.35).</text>
+</svg>
